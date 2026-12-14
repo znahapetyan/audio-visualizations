@@ -1,10 +1,9 @@
 const path = require('path');
-const webpack = require('webpack');
 
 module.exports = {
     entry: './src/index.js',
     devServer: {
-        contentBase: './dist',
+        static: './dist',
         hot: true
     },
     module: {
@@ -18,10 +17,13 @@ module.exports = {
             }
         ]
     },
-    plugins: [
-        new webpack.NamedModulesPlugin(),
-        new webpack.HotModuleReplacementPlugin()
-    ],
+    resolve: {
+        // pixi.js 4 imports these Node modules, which webpack 5 no longer polyfills
+        fallback: {
+            path: require.resolve('path-browserify'),
+            url: require.resolve('url/')
+        }
+    },
     output: {
         filename: 'bundle.js',
         path: path.resolve(__dirname, 'dist')
